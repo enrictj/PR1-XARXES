@@ -1,6 +1,5 @@
-import java.io.InputStreamReader;
-import java.io.BufferedReader;
-import java.io.IOException;
+import java.io.*;
+import java.net.Socket;
 import java.util.Scanner;
 
 public class Client {
@@ -24,6 +23,20 @@ public class Client {
 
             switch (opcio) {
                 case 1:
+                    try {
+                        Socket socket = new Socket("127.0.0.1", 2344);
+                        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+                        DataInputStream in = new DataInputStream(socket.getInputStream());
+
+                        out.writeInt(1);
+                        int num = in.readInt();
+                        for (int i = 0; i < num; i++) {
+                            System.out.println(in.readUTF());
+                        }
+                        socket.close();
+                    } catch (IOException e) {
+                        System.out.println("Impossible connectar amb el servidor.");
+                    }
                     break;
                 case 2:
                     break;
