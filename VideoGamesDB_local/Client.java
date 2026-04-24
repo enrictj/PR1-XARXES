@@ -39,6 +39,31 @@ public class Client {
                     }
                     break;
                 case 2:
+                    try{
+                        System.out.println("Introdueix el títol o part del títol:");
+                        String cerca = scanner.nextLine();
+
+                        Socket socket = new Socket("127.0.0.1", 2344);
+                        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+                        DataInputStream in = new DataInputStream(socket.getInputStream());
+
+                        out.writeInt(2);
+                        out.writeUTF(cerca);
+
+                        boolean trobat = in.readBoolean();
+                        if (trobat) {
+                            byte [] bytes = new byte[VideoGameInfo.SIZE];
+                            in.readFully(bytes);
+                            VideoGameInfo vg = VideoGameInfo.fromBytes(bytes);
+                            System.out.println(vg);
+                        }
+                        else{
+                            System.out.println("Videojoc no trobat.");
+                        }
+                        socket.close();
+                    }catch (IOException e) {
+                        System.out.println("Impossible connectar amb el servidor.");
+                    }
                     break;
                 case 3:
                     break;
