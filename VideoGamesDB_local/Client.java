@@ -66,6 +66,36 @@ public class Client {
                     }
                     break;
                 case 3:
+                    try {
+                        System.out.print("Títol: ");
+                        String titol = scanner.nextLine();
+                        System.out.print("Sèrie: ");
+                        String serie = scanner.nextLine();
+                        System.out.print ("Editor: ");
+                        String publisher = scanner.nextLine();
+                        System.out.print("Any: ");
+                        short any = scanner.nextShort();
+                        System.out.print("Vendes: ");
+                        int vendes = scanner.nextInt();
+                        scanner.nextLine();
+
+                        VideoGameInfo vg = new VideoGameInfo(titol, serie, publisher, any, vendes);
+
+                        Socket socket = new Socket("127.0.0.1", 2344);
+                        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+                        DataInputStream in = new DataInputStream(socket.getInputStream());
+
+                        out.writeInt(3);
+                        out.write(vg.toBytes());
+
+                        boolean inserit = in.readBoolean();
+                        if (!inserit) {
+                            System.out.println("Videojoc ja a la base de dades.");
+                        }
+                        socket.close();
+                    }catch (IOException e){
+                        System.out.println("Impossible connectar amb el servidor.");
+                    }
                     break;
                 case 4:
                     break;
