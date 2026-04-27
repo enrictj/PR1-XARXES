@@ -98,6 +98,26 @@ public class Client {
                     }
                     break;
                 case 4:
+                    try {
+                        System.out.println("Introdueix el títol o part del títol:");
+                        String cerca = scanner.nextLine();
+
+                        Socket socket = new Socket("127.0.0.1", 2344);
+                        DataOutputStream out = new DataOutputStream(socket.getOutputStream());
+                        DataInputStream in = new DataInputStream(socket.getInputStream());
+
+                        out.writeInt(4);
+                        out.writeUTF(cerca);
+
+                        boolean eliminat = in.readBoolean();
+                        if (!eliminat) {
+                            System.out.println("Videojoc no trobat.");
+                        }
+                        socket.close();
+                    }
+                    catch (IOException e) {
+                        System.out.println("Impossible connectar amb el servidor.");
+                    }
                     break;
                 case 5:
                     System.out.println("Sortint.");
