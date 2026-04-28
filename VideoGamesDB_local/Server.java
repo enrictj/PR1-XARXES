@@ -35,14 +35,34 @@ public class Server {
 
     private static void handleClient(Socket socket) {
         try {
-            DataInputStream in  = new DataInputStream(socket.getInputStream());
+            DataInputStream in   = new DataInputStream(socket.getInputStream());
             DataOutputStream out = new DataOutputStream(socket.getOutputStream());
 
             int option = in.readInt();
             System.out.println("Opció rebuda: " + option);
 
+            switch (option) {
+                case 1:
+                    listTitles(out);
+                    break;
+                default:
+                    System.err.println("Opció desconeguda: " + option);
+            }
+
         } catch (IOException ioe) {
             System.err.println("Error comunicant amb el client: " + ioe.getMessage());
         }
+    }
+
+    private static void listTitles(DataOutputStream out) throws IOException {
+        int numVideoGames = videoGamesDB.getNumVideoGames();
+        out.writeInt(numVideoGames);
+
+        for (int i = 0; i < numVideoGames; i++) {
+            VideoGameInfo vgi = videoGamesDB.readVideoGameInfo(i);
+            out.writeUTF(vgi.getTitle());
+        }
+        out.flush();
+        System.out.println("Llista de " + numVideoGames + " títols enviada.");
     }
 }
