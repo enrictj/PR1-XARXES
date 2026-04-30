@@ -45,6 +45,15 @@ public class Server {
                 case 1:
                     listTitles(out);
                     break;
+                case 2:
+                    infoFromOneVideoGame(in, out);
+                    break;
+                case 3:
+                    addVideoGame(in, out);
+                    break;
+                case 4:
+                    deleteVideoGame(in, out);
+                    break;
                 default:
                     System.err.println("Opció desconeguda: " + option);
             }
@@ -64,5 +73,48 @@ public class Server {
         }
         out.flush();
         System.out.println("Llista de " + numVideoGames + " títols enviada.");
+    }
+
+    private static void infoFromOneVideoGame(DataInputStream in, DataOutputStream out)
+            throws IOException {
+
+        String searchText = in.readUTF();
+        int index = videoGamesDB.searchVideoGame(searchText);
+
+        if (index >= 0) {
+            VideoGameInfo vgi = videoGamesDB.readVideoGameInfo(index);
+            out.writeBoolean(true);
+            byte[] data = vgi.toBytes();
+            out.write(data);
+        } else {
+            out.writeBoolean(false);
+        }
+        out.flush();
+        System.out.println("Cerca \"" + searchText + "\": " + (index >= 0 ? "trobat" : "no trobat"));
+    }
+
+    private static void addVideoGame(DataInputStream in, DataOutputStream out)
+            throws IOException {
+
+        byte[] data = new byte[VideoGameInfo.SIZE];
+        in.readFully(data);
+
+        VideoGameInfo vgi = VideoGameInfo.fromBytes(data);
+        boolean success = videoGamesDB.insertVideoGame(vgi);
+
+        out.writeBoolean(success);
+        out.flush();
+        System.out.println("Inserció de \"" + vgi.getTitle() + "\": " + (success ? "ok" : "ja existia"));
+    }
+
+    private static void deleteVideoGame(DataInputStream in, DataOutputStream out)
+            throws IOException {
+
+        String searchText = in.readUTF();
+        boolean success = videoGamesDB.deleteVideoGame(searchText);
+
+        out.writeBoolean(success);
+        out.flush();
+        System.out.println("Eliminació de \"" + searchText + "\": " + (success ? "ok" : "no trobat"));
     }
 }
