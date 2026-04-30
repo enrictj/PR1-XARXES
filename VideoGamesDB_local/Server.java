@@ -5,7 +5,7 @@ import java.io.*;
 public class Server {
 
     private static final int PORT = 2344;
-    private static final String DB_NAME = "videogamesDB.dat";
+    private static final String DB_NAME = "VideoGamesDB_local/videogamesDB.dat";
     private static VideoGamesDB videoGamesDB;
 
     public static void main(String[] args) {

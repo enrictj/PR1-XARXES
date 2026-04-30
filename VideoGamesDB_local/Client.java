@@ -3,10 +3,6 @@ import java.net.Socket;
 import java.util.Scanner;
 
 public class Client {
-
-    private static final String VIDEOGAMES_DB_NAME = "videogamesDB.dat";
-    private static VideoGamesDB videoGamesDB;
-
     public static void main (String[] args) {
         Scanner scanner = new Scanner(System.in);
         int opcio = 0;
@@ -20,6 +16,7 @@ public class Client {
             System.out.println ("5 - Sortir.");
             System.out.println ("Escull una opció");
             opcio = scanner.nextInt();
+            scanner.nextLine();
 
             switch (opcio) {
                 case 1:
